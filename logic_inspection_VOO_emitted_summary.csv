@@ -1,0 +1,9 @@
+rule,raw_hit_days,trig_trend_only_days,trig_trend_plus_long_days,emitted_trend_only,emitted_trend_plus_long
+dd5_20,36,10,0,3,0
+dd10_20,5,0,0,0,0
+dd5_40,47,10,0,3,0
+dd10_40,15,0,0,0,0
+dd5_60,55,10,0,3,0
+dd10_60,18,0,0,0,0
+z1_20,75,47,16,12,8
+z2_20,29,15,3,8,3

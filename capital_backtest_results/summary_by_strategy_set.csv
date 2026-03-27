@@ -1,0 +1,3 @@
+strategy_set,signal_a_count,signal_b_count,total_trades,total_capital_deployed,total_shares_accumulated,average_cost_basis,latest_close,final_market_value,pnl_dollars,total_return_pct,max_single_month_deployment,max_rolling_3m_deployment,max_rolling_12m_deployment
+set1,19,10,29,395000,1387.4455,284.7,609.09,845079.22,450079.22,113.94,30000.0,95000.0,165000.0
+set2,19,14,33,515000,1806.5836,285.07,609.09,1100372.03,585372.03,113.66,60000.0,125000.0,195000.0

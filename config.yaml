@@ -1,0 +1,159 @@
+app:
+  polling_interval_minutes: 15
+  timezone: "America/New_York"
+  log_level: "INFO"
+  state_file: "state.json"
+  history_period: "2y"
+  history_interval: "1d"
+  cooldown_hours: 24
+  dry_run: true
+
+watchlist:
+  tickers:
+    - VTV
+    - VOO
+    - ARKK
+    - QQQ
+    - IWM
+
+trend:
+  short_ma_window: 10
+  medium_ma_window: 20
+  long_ma_window: 60
+  high_lookback_window: 20
+  volatility_window: 20
+
+uptrend_filter:
+  enabled: true
+  require_short_above_medium: false
+  require_medium_above_long: true
+  require_price_above_long: true
+  require_positive_long_slope: false
+  long_slope_lookback: 5
+
+alerts:
+  levels:
+    mild:
+      enabled: true
+      drawdown_threshold_pct: -0.05
+      require_price_below_short_ma: true
+      require_price_below_medium_ma: false
+      require_zscore_below: null
+      require_volatility_adjusted_drawdown: false
+      volatility_multiplier: null
+      priority: 1
+    deep:
+      enabled: true
+      drawdown_threshold_pct: -0.10
+      require_price_below_short_ma: true
+      require_price_below_medium_ma: true
+      require_zscore_below: -1.5
+      require_volatility_adjusted_drawdown: false
+      volatility_multiplier: null
+      priority: 2
+    severe:
+      enabled: false
+      drawdown_threshold_pct: -0.15
+      require_price_below_short_ma: true
+      require_price_below_medium_ma: true
+      require_zscore_below: -2.0
+      require_volatility_adjusted_drawdown: false
+      volatility_multiplier: null
+      priority: 3
+
+# Live VOO dip alert: Signal A ($5k) Set 1, Signal B ($30k) Set 2 bucket logic.
+live_alert:
+  enabled: true
+  ticker: "VOO"
+  cooldown_bars: 20
+  signal_a_deployment: 5000
+  signal_b_deployment: 30000
+  signal_state_path: "data/signal_state.json"
+  min_signal_b_spacing: 5
+
+# Optional heartbeat email: send an email every run when no signal triggers (for testing scheduler/email).
+# Set enabled: false after verification to send only real alerts.
+heartbeat:
+  enabled: true   # first-day testing; set to false after verification
+  send_when_no_signal: true
+
+notifications:
+  console:
+    enabled: true
+  email:
+    enabled: true
+    smtp_host: "smtp.gmail.com"
+    smtp_port: 587
+    username: "yanli19950803@gmail.com"
+    password: ""
+    from_email: "yanli19950803@gmail.com"
+    to_emails:
+      - "yanli0803@outlook.com"
+      - "minwang.bus@gmail.com"
+  sms:
+    enabled: true
+    provider: "twilio"
+    # Use env TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, or set here
+    account_sid: ""
+    auth_token: ""
+    from_number: ""
+    to_numbers:
+      - "9178569355"
+  telegram:
+    enabled: false
+    bot_token: ""
+    chat_id: ""
+  webhook:
+    enabled: false
+    url: ""
+    headers: {}
+
+reference_assets:
+  gold: "GLD"
+  crude_oil: "USO"
+  bitcoin: "BTC-USD"
+
+market_hours:
+  enabled: false
+  market_open: "09:30"
+  market_close: "16:00"
+  trading_days: [0, 1, 2, 3, 4]
+
+live_alert_chart:
+  enabled: true
+  lookback_days: 90
+  include_short_ma: true
+  include_medium_ma: true
+  include_long_ma: true
+  include_recent_high: true
+  image_format: "png"
+  output_dir: "live_alert_charts"
+  attach_chart_to_email_if_possible: true
+  send_chart_url_or_path_for_telegram_and_webhook: true
+  annotate_trigger_bar: true
+
+backtest:
+  enabled: true
+  start_date: "2020-01-01"
+  end_date: "2025-01-01"
+  initial_capital: 100000
+  output_dir: "backtest_results"
+  save_csv: true
+  save_signal_table: true
+  generate_charts: true
+  include_moving_averages_on_chart: true
+  include_recent_high_on_chart: true
+  chart_format: "png"
+  benchmark_ticker: "VOO"
+  cooldown_bars_override: null
+  parameter_sweep:
+    enabled: false
+    short_ma_window_values: [5, 10, 15]
+    medium_ma_window_values: [20, 30]
+    long_ma_window_values: [60, 100]
+    high_lookback_window_values: [20, 30, 60]
+    drawdown_threshold_values: [-0.03, -0.05, -0.08, -0.10]
+    zscore_threshold_values: [-1.0, -1.5, -2.0]
+    max_combinations: 100
+    ranking_metric: "avg_forward_return_10d"
+

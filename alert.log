@@ -1,0 +1,12 @@
+2026-03-20 15:00:06,643 [INFO] etf_pullback_alert - Heartbeat email enabled
+2026-03-20 15:00:06,741 [INFO] etf_pullback_alert - Running daily VOO alert check (prefers 3:00 PM ET price; uses latest available if run later)
+2026-03-20 15:00:07,327 [INFO] etf_pullback_alert - Historical daily indicators updated
+2026-03-20 15:00:07,390 [INFO] etf_pullback_alert - Using exact 3:00 PM intraday snapshot price: 597.84
+2026-03-20 15:00:07,390 [INFO] etf_pullback_alert - Price timestamp used for signal evaluation: 2026-03-20 15:00:00-04:00
+2026-03-20 15:00:07,390 [INFO] etf_pullback_alert - zscore_20=-2.23 drawdown_60=-6.54% drawdown_120=-6.54% medium_ma_20=621.50 long_ma_120=623.94
+2026-03-20 15:00:07,400 [INFO] etf_pullback_alert - Signal B: drawdown above -15%, state reset
+2026-03-20 15:00:07,401 [INFO] etf_pullback_alert - No signal triggered; sending heartbeat email
+2026-03-20 15:00:07,401 [INFO] etf_pullback_alert.notifier - HEARTBEAT: [VOO Heartbeat] System check - no signal
+2026-03-20 15:00:07,425 [INFO] etf_pullback_alert.notifier - Sending real email (not dry-run)
+2026-03-20 15:00:13,755 [INFO] etf_pullback_alert.notifier - Heartbeat email sent successfully
+2026-03-20 15:00:13,755 [INFO] etf_pullback_alert - No VOO alert today (no signal or already notified today).

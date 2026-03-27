@@ -1,0 +1,9 @@
+APScheduler>=3.10.4
+matplotlib>=3.8.0
+pandas>=2.1.0
+pyyaml>=6.0.1
+requests>=2.31.0
+yfinance>=0.2.40
+pytz>=2024.1
+plotly>=5.18.0
+twilio>=8.0.0
